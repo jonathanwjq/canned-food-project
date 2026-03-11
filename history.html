@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History & Evolution — The Canned Food Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1a18; --paper: #f5f2eb; --cream: #ede9df;
+      --rust: #b5401c; --steel: #4a5568; --light-steel: #9aa5b4;
+      --rule: #c8c0b0; --col-width: 720px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; font-size: 18px; line-height: 1.75; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--ink); border-bottom: 2px solid var(--rust); display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 56px; }
+    .nav-brand { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper); text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--light-steel); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--rust); }
+
+    .page-hero { padding: 140px 64px 80px; background: var(--ink); border-bottom: 2px solid var(--rust); }
+    .page-hero .eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+    .page-hero .eyebrow::before { content: '01'; }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 6vw, 76px); font-weight: 900; line-height: 1.05; color: var(--paper); max-width: 700px; margin-bottom: 28px; }
+    .page-hero p { font-size: 17px; color: var(--light-steel); max-width: 560px; font-style: italic; }
+
+    .section { padding: 80px 64px; border-bottom: 1px solid var(--rule); }
+    .section:nth-child(even) { background: var(--cream); }
+    .content-body { max-width: var(--col-width); margin: 0 auto; }
+    .content-body p { margin-bottom: 24px; color: #2d2d2b; }
+    .content-body h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; margin: 52px 0 16px; color: var(--ink); }
+
+    .section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); margin-bottom: 36px; max-width: var(--col-width); margin-left: auto; margin-right: auto; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+
+    .pull-quote { margin: 48px 0; padding: 32px 40px; background: var(--ink); color: var(--paper); border-left: 4px solid var(--rust); }
+    .pull-quote p { font-family: 'Playfair Display', serif; font-size: 22px; font-style: italic; line-height: 1.5; color: var(--paper) !important; margin: 0 0 12px !important; }
+    .pull-quote cite { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--rust); font-style: normal; }
+
+    .timeline { margin: 16px 0 48px; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 90px; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+    .timeline-item { display: grid; grid-template-columns: 90px 1fr; margin-bottom: 36px; position: relative; }
+    .timeline-year { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--rust); padding-top: 4px; text-align: right; padding-right: 16px; }
+    .timeline-content { padding-left: 28px; padding-bottom: 4px; }
+    .timeline-dot { position: absolute; left: 83px; top: 8px; width: 15px; height: 15px; background: var(--paper); border: 2px solid var(--rust); border-radius: 50%; }
+    .timeline-content h4 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--ink); margin: 0 0 8px; }
+    .timeline-content p { font-size: 15px; color: var(--steel); margin: 0 !important; }
+
+    .era-box { background: white; border: 1px solid var(--rule); border-left: 4px solid var(--rust); padding: 28px 32px; margin: 32px 0; }
+    .era-box h4 { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); margin-bottom: 12px; }
+    .era-box p { font-size: 15px; color: var(--steel); margin: 0; }
+
+    .page-nav { display: flex; justify-content: space-between; padding: 40px 64px; background: var(--ink); }
+    .page-nav a { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--light-steel); text-decoration: none; transition: color 0.2s; }
+    .page-nav a:hover { color: var(--rust); }
+    .page-nav .next { text-align: right; }
+    .page-nav .next::after { content: ' →'; }
+    .page-nav .prev::before { content: '← '; }
+
+    footer { background: var(--ink); color: var(--light-steel); padding: 40px 64px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; } .nav-links { display: none; }
+      .page-hero, .section { padding-left: 24px; padding-right: 24px; }
+      .timeline::before { left: 60px; }
+      .timeline-item { grid-template-columns: 60px 1fr; }
+      .timeline-dot { left: 53px; }
+      .page-nav { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">The Canned Food Project</a>
+  <ul class="nav-links">
+    <li><a href="history.html" class="active">History</a></li>
+    <li><a href="impacts.html">Impacts</a></li>
+    <li><a href="applications.html">Applications</a></li>
+    <li><a href="implications.html">Implications</a></li>
+    <li><a href="conclusions.html">Conclusions</a></li>
+  </ul>
+</nav>
+
+<header class="page-hero">
+  <div class="eyebrow">History & Evolution</div>
+  <h1>Two Centuries of Preservation</h1>
+  <p>From Napoleon's military problem to a global industry — the story of how a tin can changed the way humanity eats.</p>
+</header>
+
+<section class="section">
+  <div class="section-label">The Origins</div>
+  <div class="content-body">
+    <h3>A Problem of War</h3>
+    <p>
+      The story of canned food begins not in a kitchen, but on a battlefield. By the late 18th century, Napoleon Bonaparte faced one of the most persistent challenges in military history: feeding an army on the move. Scurvy, starvation, and food-borne illness killed more soldiers than enemy fire. In 1795, the French government offered a prize of 12,000 francs to anyone who could devise a reliable method of preserving food for troops.
+    </p>
+    <p>
+      It took fourteen years before a winner emerged. Nicolas Appert, a Parisian confectioner and brewer, had spent those years experimenting obsessively in his workshop. His solution — heating food sealed inside glass jars and immersing them in boiling water — worked consistently. In 1809 he presented his method to the French Navy, and the following year he published <em>L'Art de conserver les substances animales et végétales</em>, one of the most consequential food science texts ever written.
+    </p>
+
+    <div class="pull-quote">
+      <p>"Appert had discovered something essential about the relationship between heat, oxygen, and microbial spoilage — without having any concept of microbes."</p>
+      <cite>— Sue Shephard, Pickled, Potted and Canned (2000)</cite>
+    </div>
+
+    <p>
+      Appert's genius was empirical rather than theoretical. He could not explain why his method worked, because Louis Pasteur's germ theory lay half a century in the future. Nevertheless, his process was sound: heat destroys micro-organisms, and airtight sealing prevents re-contamination. The scientific foundation would come later; the practical technology existed from 1809.
+    </p>
+
+    <h3>From Glass to Tin</h3>
+    <p>
+      Appert's method used glass jars, which were fragile and heavy — impractical for military supply chains. The crucial next step came in England. In 1810, merchant Peter Durand patented the use of tin-plated steel canisters, and within two years, Donkin, Hall and Gamble had established the world's first commercial canning factory in Southwark, London, supplying the Royal Navy and Arctic expeditions.
+    </p>
+    <p>
+      Early cans were entirely hand-soldered and took skilled workers up to an hour each to produce. Opening them required a hammer and chisel — the can opener would not be invented until 1858. Despite these limitations, canned food rapidly proved its value: cans recovered from the wreck of HMS Resolute, an 1850s Arctic exploration vessel, were found to still contain edible food when analysed in the 20th century.
+    </p>
+
+    <div class="era-box">
+      <h4>Key Insight</h4>
+      <p>The tin can predates our scientific understanding of why it works. Appert's process was developed through empirical trial and error — a reminder that practical technology often leads theoretical science by decades.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Timeline of Key Developments</div>
+  <div class="content-body">
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-year">1795</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>The French Prize</h4>
+          <p>Napoleon's government offers 12,000 francs for a reliable food preservation method, sparking fourteen years of experimentation.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1809</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>Appert's Discovery</h4>
+          <p>Nicolas Appert demonstrates his heat-and-seal process to the French Navy. He is awarded the prize and publishes his method the following year.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1810</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>Tin Canister Patent</h4>
+          <p>Peter Durand patents the use of tin-plated steel canisters in England, enabling mass production and military-scale supply.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1858</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>The Can Opener Invented</h4>
+          <p>Ezra Warner patents the first can opener in the United States, making canned food accessible to ordinary households for the first time.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1861–65</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>American Civil War</h4>
+          <p>Canned food becomes standard military ration in the Union Army. Post-war, returning soldiers bring the habit of canned food consumption to civilian life, driving rapid commercial expansion.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1864</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>Pasteur's Germ Theory</h4>
+          <p>Louis Pasteur publishes his landmark work on micro-organisms, finally explaining scientifically why Appert's heat-sealing method prevented spoilage.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1900s</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>Industrial Revolution in Canning</h4>
+          <p>Mechanised production lines replace hand-soldering. A worker who once made 60 cans per day can now oversee the production of 1,500 per hour. Prices plummet; mass-market consumption begins.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1935</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>Canned Beer</h4>
+          <p>Gottfried Krueger Brewing Company launches the first commercially canned beer in the United States, expanding the application of canning technology beyond food.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1960s</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>Aluminium Cans</h4>
+          <p>The lightweight aluminium can begins replacing heavy tin canisters for beverages, dramatically reducing shipping weight and enabling easier recycling.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1975</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>Pull-Tab Innovation</h4>
+          <p>The modern stay-on pull tab is introduced, solving the environmental problem of discarded ring-pulls and becoming the global standard for beverage cans.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2000s–Present</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>BPA-Free Linings & Smart Cans</h4>
+          <p>Health concerns about bisphenol-A (BPA) in can linings drive widespread reformulation. Research continues into smart packaging with embedded sensors to detect spoilage in real time.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <h3>The 20th Century: Industrialisation and Mass Markets</h3>
+    <p>
+      The late 19th and early 20th centuries saw canning transform from a niche technology into a global industry. The invention of mechanical seaming machines, continuous retort sterilisers, and high-speed filling lines reduced the cost of canned food by over 90% between 1880 and 1920. What had been a luxury for explorers and military officers became a staple of working-class households.
+    </p>
+    <p>
+      The two World Wars accelerated this transformation further. Governments on all sides directed enormous resources into canning infrastructure, and returning veterans carried the habit of consuming tinned goods into civilian life. By 1950, the average American household consumed over 100 cans of food per year. Iconic brands — Campbell's, Heinz, Del Monte — became fixtures of domestic life, and canning became deeply embedded in popular culture.
+    </p>
+
+    <h3>Modern Developments: Quality, Safety, and Sustainability</h3>
+    <p>
+      The late 20th and early 21st centuries brought new challenges and innovations. Concerns about bisphenol-A (BPA), an industrial chemical used in the epoxy linings of food cans, prompted major reformulation efforts across the industry. By 2019, most leading manufacturers had transitioned to BPA-free alternatives, though debates about the safety of replacement compounds continue.
+    </p>
+    <p>
+      Simultaneously, advances in retort technology — including aseptic processing and high-pressure pasteurisation — have significantly improved the nutritional profile and taste quality of canned foods compared to earlier generations of products. Modern consumers increasingly find premium, artisanal, and organic options in tin packaging, reflecting a broader rehabilitation of canned food's reputation from budget staple to convenient, sustainable choice.
+    </p>
+  </div>
+</section>
+
+<div class="page-nav">
+  <a class="prev" href="index.html">Home</a>
+  <a class="next" href="impacts.html">Impacts</a>
+</div>
+
+<footer>The Canned Food Project — Academic Group Research</footer>
+</body>
+</html>

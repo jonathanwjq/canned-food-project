@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applications & Uses — The Canned Food Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #1a1a18; --paper: #f5f2eb; --cream: #ede9df; --rust: #b5401c; --steel: #4a5568; --light-steel: #9aa5b4; --rule: #c8c0b0; --col-width: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; font-size: 18px; line-height: 1.75; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--ink); border-bottom: 2px solid var(--rust); display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 56px; }
+    .nav-brand { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper); text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--light-steel); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--rust); }
+
+    .page-hero { padding: 140px 64px 80px; background: var(--ink); border-bottom: 2px solid var(--rust); }
+    .page-hero .eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); margin-bottom: 24px; }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 6vw, 76px); font-weight: 900; line-height: 1.05; color: var(--paper); max-width: 700px; margin-bottom: 28px; }
+    .page-hero p { font-size: 17px; color: var(--light-steel); max-width: 560px; font-style: italic; }
+
+    .section { padding: 80px 64px; border-bottom: 1px solid var(--rule); }
+    .section.alt { background: var(--cream); }
+    .content-body { max-width: var(--col-width); margin: 0 auto; }
+    .content-body p { margin-bottom: 24px; color: #2d2d2b; }
+    .content-body h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; margin: 52px 0 16px; color: var(--ink); }
+
+    .section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); max-width: var(--col-width); margin: 0 auto 36px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+
+    .pull-quote { margin: 48px 0; padding: 32px 40px; background: var(--ink); color: var(--paper); border-left: 4px solid var(--rust); }
+    .pull-quote p { font-family: 'Playfair Display', serif; font-size: 22px; font-style: italic; line-height: 1.5; color: var(--paper) !important; margin: 0 0 12px !important; }
+    .pull-quote cite { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--rust); font-style: normal; }
+
+    .app-list { margin: 16px 0 48px; }
+    .app-item { display: grid; grid-template-columns: 180px 1fr; border-top: 1px solid var(--rule); padding: 32px 0; gap: 40px; align-items: start; }
+    .app-item:last-child { border-bottom: 1px solid var(--rule); }
+    .app-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); padding-top: 4px; }
+    .app-text h4 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); margin: 0 0 12px; }
+    .app-text p { font-size: 15px; color: var(--steel); margin: 0; line-height: 1.7; }
+
+    .feature-card { background: var(--ink); color: var(--paper); padding: 40px; margin: 48px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .feature-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--paper); margin: 0 0 16px; grid-column: 1 / -1; }
+    .feature-col p { font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 0; }
+    .feature-col h5 { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rust); margin-bottom: 10px; }
+
+    .page-nav { display: flex; justify-content: space-between; padding: 40px 64px; background: var(--ink); }
+    .page-nav a { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--light-steel); text-decoration: none; transition: color 0.2s; }
+    .page-nav a:hover { color: var(--rust); }
+    .page-nav .next::after { content: ' →'; }
+    .page-nav .prev::before { content: '← '; }
+
+    footer { background: var(--ink); color: var(--light-steel); padding: 40px 64px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+    @media (max-width: 768px) { nav { padding: 0 24px; } .nav-links { display: none; } .page-hero, .section { padding-left: 24px; padding-right: 24px; } .app-item { grid-template-columns: 1fr; gap: 8px; } .feature-card { grid-template-columns: 1fr; } .page-nav { padding: 32px 24px; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">The Canned Food Project</a>
+  <ul class="nav-links">
+    <li><a href="history.html">History</a></li>
+    <li><a href="impacts.html">Impacts</a></li>
+    <li><a href="applications.html" class="active">Applications</a></li>
+    <li><a href="implications.html">Implications</a></li>
+    <li><a href="conclusions.html">Conclusions</a></li>
+  </ul>
+</nav>
+
+<header class="page-hero">
+  <div class="eyebrow">03 — Applications & Uses</div>
+  <h1>From Kitchen Cupboards to Outer Space</h1>
+  <p>The versatility of canned food spans every sector of human activity — from daily household meals to extreme environments where no other food format can function.</p>
+</header>
+
+<section class="section">
+  <div class="section-label">Core Applications</div>
+  <div class="content-body">
+    <p>
+      Canned food is remarkable not merely for its longevity, but for the extraordinary range of contexts in which it proves indispensable. While the household consumer market accounts for the bulk of production by volume, canned food's role in military provisioning, humanitarian relief, institutional catering, and exploration is arguably its most consequential application — the contexts in which no practical alternative exists.
+    </p>
+
+    <div class="app-list">
+
+      <div class="app-item">
+        <div class="app-label">Household & Retail</div>
+        <div class="app-text">
+          <h4>The Everyday Pantry</h4>
+          <p>The household consumer market is the bedrock of the canning industry, accounting for approximately 60% of global canned food sales. For most people, canned food means tomatoes, beans, soups, tuna, and corn — the staples that form the base layer of meal preparation across virtually every cuisine. Convenience, price, and shelf life are the primary drivers of household purchase. Research consistently shows that canned goods are used most frequently in households where time and budget constraints are greatest — making them a genuine enabler of home cooking rather than a shortcut around it.</p>
+        </div>
+      </div>
+
+      <div class="app-item">
+        <div class="app-label">Military & Defence</div>
+        <div class="app-text">
+          <h4>Feeding Forces in the Field</h4>
+          <p>Canned food was invented for the military and has remained a cornerstone of military logistics for over two centuries. Modern combat rations — including the US Army's MRE (Meal, Ready-to-Eat) and equivalent systems in other armed forces — have largely transitioned to retort pouches, but canned goods remain standard in forward operating bases, naval vessels, and strategic stockpiles. The ability to store high-calorie, micronutrient-complete food for years without refrigeration is a strategic military asset that no other food format replicates with comparable reliability and cost efficiency.</p>
+        </div>
+      </div>
+
+      <div class="app-item">
+        <div class="app-label">Humanitarian Relief</div>
+        <div class="app-text">
+          <h4>The Food of Last Resort</h4>
+          <p>In humanitarian crises — earthquakes, floods, conflict, displacement — canned food is frequently the first food delivered and the last to spoil. Organisations including the World Food Programme (WFP), UNICEF, and the Red Cross maintain vast stockpiles of canned protein, vegetables, and ready meals for rapid deployment to affected populations. The WFP estimates that canned food constitutes approximately 18% by weight of emergency food packages distributed in acute crises, a proportion that rises sharply when fresh supply chains are compromised. Canned food's combination of nutritional density, cultural diversity (products tailored for specific regions and dietary requirements), and extreme durability makes it uniquely suited to emergency deployment.</p>
+        </div>
+      </div>
+
+      <div class="app-item">
+        <div class="app-label">Institutional Catering</div>
+        <div class="app-text">
+          <h4>Scale, Consistency, Cost</h4>
+          <p>Hospitals, schools, prisons, care homes, and large-scale catering operations rely heavily on canned ingredients for the same reasons military logisticians do: predictable quality, consistent specification, long shelf life that enables inventory management, and price stability. The UK's National Health Service, for example, sources a significant proportion of its catering supplies in canned format, citing reduced waste and lower total cost of procurement compared to fresh alternatives when cooking at institutional scale. School meal programmes in both developed and developing countries use canned goods — particularly legumes, fish, and vegetables — to provide nutritionally complete meals at budgets that fresh alternatives cannot match.</p>
+        </div>
+      </div>
+
+      <div class="app-item">
+        <div class="app-label">Space Exploration</div>
+        <div class="app-text">
+          <h4>Feeding Astronauts Beyond Earth</h4>
+          <p>Space is the ultimate test of food preservation technology. NASA's early space programmes relied on thermostabilised (canned) food from the outset — the first food eaten in space, by John Glenn in 1962, was pureed applesauce dispensed from a tube. Modern space food systems use a combination of retort-packaged (essentially canned), freeze-dried, and intermediate-moisture formats, with retort packaging preferred for dishes requiring warmth and palatability — conditions especially important on long-duration missions. As NASA and private space companies plan crewed Mars missions that could require up to three years of self-sufficient provisioning, the development of ultra-long-life canned and sealed food formats has returned to the forefront of food science research.</p>
+        </div>
+      </div>
+
+      <div class="app-item">
+        <div class="app-label">Gourmet & Artisan</div>
+        <div class="app-text">
+          <h4>The Canned Food Renaissance</h4>
+          <p>The 21st century has witnessed a significant cultural rehabilitation of canned food, driven by the artisan food movement and growing consumer interest in provenance, sustainability, and convenience. Premium canned products — hand-packed conservas from Spain and Portugal, artisanal canned fish from Maine and California, heritage tomatoes from small-batch Italian producers — now command prices many times those of mainstream equivalents. Restaurants from New York to Tokyo feature "tinned fish bars" on their menus. This premiumisation trend reflects a broader consumer recalibration: canned food is increasingly understood not as a compromise, but as a sophisticated, sustainable choice when the sourcing and processing is transparent and high quality.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="section-label">Deep Dive: Emergency Preparedness</div>
+  <div class="content-body">
+    <h3>The Role of Canned Food in Disaster Resilience</h3>
+    <p>
+      Natural disasters, pandemics, and infrastructure failures have underscored the strategic importance of household and community food stockpiling. Government emergency preparedness agencies in countries including the United States, Australia, Japan, and Switzerland all recommend that households maintain a minimum 72-hour emergency food supply — and canned goods are universally at the core of these recommendations.
+    </p>
+    <p>
+      Japan's approach to emergency food preparedness is particularly instructive. Following the 2011 Tōhoku earthquake and tsunami, the Japanese government significantly expanded its national food stockpiling programme, placing a new emphasis on canned and retort-packaged foods with extended shelf lives. Local governments now maintain rotating stocks of canned rice, fish, vegetables, and ready meals in community emergency depots, regularly distributed to residents and replaced with fresh stock — a "rolling stockpile" model that eliminates waste while maintaining readiness.
+    </p>
+
+    <div class="pull-quote">
+      <p>"In every major disaster of the past century, canned food has been the bridge between crisis and recovery — the food that kept people alive until supply chains could be restored."</p>
+      <cite>— World Food Programme, Emergency Food Assistance Report (2019)</cite>
+    </div>
+
+    <div class="feature-card">
+      <h3>What Makes Canned Food the Ideal Emergency Food</h3>
+      <div class="feature-col">
+        <h5>Shelf Life</h5>
+        <p>Commercially canned food is safe to eat indefinitely if the can remains undamaged and properly stored. The USDA recommends consuming most canned goods within 2–5 years for best quality, but chemical and microbiological safety persists well beyond these dates under ideal conditions.</p>
+      </div>
+      <div class="feature-col">
+        <h5>No Preparation Required</h5>
+        <p>Most canned foods can be eaten directly from the can without heating — a critical advantage when cooking infrastructure is unavailable. This characteristic proved essential during the 2011 Fukushima nuclear disaster, when hundreds of thousands of evacuees lived on canned food for weeks without access to functional kitchens.</p>
+      </div>
+      <div class="feature-col">
+        <h5>Nutritional Completeness</h5>
+        <p>A carefully assembled canned food stockpile can provide complete nutrition across all major macronutrients and key micronutrients: canned fish and legumes for protein, canned vegetables for vitamins, canned fruit for vitamin C, and canned beans for fibre and complex carbohydrates.</p>
+      </div>
+      <div class="feature-col">
+        <h5>Cost Efficiency</h5>
+        <p>Per calorie stored, canned food offers unmatched cost efficiency for household emergency preparedness compared to freeze-dried alternatives. This democratises emergency preparedness, making adequate food security planning accessible across income levels.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page-nav">
+  <a class="prev" href="impacts.html">Impacts</a>
+  <a class="next" href="implications.html">Implications & Controversies</a>
+</div>
+
+<footer>The Canned Food Project — Academic Group Research</footer>
+</body>
+</html>

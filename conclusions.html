@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conclusions & Future — The Canned Food Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #1a1a18; --paper: #f5f2eb; --cream: #ede9df; --rust: #b5401c; --steel: #4a5568; --light-steel: #9aa5b4; --rule: #c8c0b0; --col-width: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; font-size: 18px; line-height: 1.75; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--ink); border-bottom: 2px solid var(--rust); display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 56px; }
+    .nav-brand { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper); text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--light-steel); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--rust); }
+
+    .page-hero { padding: 140px 64px 80px; background: var(--ink); border-bottom: 2px solid var(--rust); }
+    .page-hero .eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); margin-bottom: 24px; }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 6vw, 76px); font-weight: 900; line-height: 1.05; color: var(--paper); max-width: 700px; margin-bottom: 28px; }
+    .page-hero p { font-size: 17px; color: var(--light-steel); max-width: 560px; font-style: italic; }
+
+    .section { padding: 80px 64px; border-bottom: 1px solid var(--rule); }
+    .section.alt { background: var(--cream); }
+    .content-body { max-width: var(--col-width); margin: 0 auto; }
+    .content-body p { margin-bottom: 24px; color: #2d2d2b; }
+    .content-body h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; margin: 52px 0 16px; color: var(--ink); }
+
+    .section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); max-width: var(--col-width); margin: 0 auto 36px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+
+    .pull-quote { margin: 48px 0; padding: 32px 40px; background: var(--ink); color: var(--paper); border-left: 4px solid var(--rust); }
+    .pull-quote p { font-family: 'Playfair Display', serif; font-size: 22px; font-style: italic; line-height: 1.5; color: var(--paper) !important; margin: 0 0 12px !important; }
+    .pull-quote cite { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--rust); font-style: normal; }
+
+    .finding-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 48px 0; }
+    .finding-card { padding: 32px; background: white; border-top: 3px solid var(--rust); }
+    .finding-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--rust); letter-spacing: 0.1em; margin-bottom: 12px; }
+    .finding-card h4 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ink); margin: 0 0 12px; }
+    .finding-card p { font-size: 15px; color: var(--steel); margin: 0; line-height: 1.65; }
+
+    .future-item { border-top: 1px solid var(--rule); padding: 36px 0; display: grid; grid-template-columns: 56px 1fr; gap: 24px; align-items: start; }
+    .future-item:last-child { border-bottom: 1px solid var(--rule); }
+    .future-icon { font-size: 28px; padding-top: 4px; }
+    .future-text h4 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); margin: 0 0 10px; }
+    .future-text p { font-size: 16px; color: var(--steel); margin: 0; line-height: 1.7; }
+
+    .closing-statement { margin: 48px 0; padding: 52px; background: var(--ink); text-align: center; }
+    .closing-statement p { font-family: 'Playfair Display', serif; font-size: clamp(20px, 2.5vw, 28px); font-style: italic; line-height: 1.5; color: var(--paper); max-width: 600px; margin: 0 auto 24px; }
+    .closing-statement cite { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); font-style: normal; }
+
+    .references { max-width: var(--col-width); margin: 0 auto; }
+    .references h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; margin: 0 0 28px; color: var(--ink); }
+    .ref-item { padding: 16px 0; border-top: 1px solid var(--rule); font-size: 14px; color: var(--steel); font-family: 'Source Serif 4', serif; line-height: 1.6; }
+    .ref-item:last-child { border-bottom: 1px solid var(--rule); }
+
+    .page-nav { display: flex; justify-content: space-between; padding: 40px 64px; background: var(--ink); }
+    .page-nav a { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--light-steel); text-decoration: none; transition: color 0.2s; }
+    .page-nav a:hover { color: var(--rust); }
+    .page-nav .next::after { content: ' →'; }
+    .page-nav .prev::before { content: '← '; }
+
+    footer { background: var(--ink); color: var(--light-steel); padding: 40px 64px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+    @media (max-width: 768px) { nav { padding: 0 24px; } .nav-links { display: none; } .page-hero, .section { padding-left: 24px; padding-right: 24px; } .finding-grid { grid-template-columns: 1fr; } .future-item { grid-template-columns: 1fr; } .future-icon { display: none; } .page-nav, footer { padding: 32px 24px; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">The Canned Food Project</a>
+  <ul class="nav-links">
+    <li><a href="history.html">History</a></li>
+    <li><a href="impacts.html">Impacts</a></li>
+    <li><a href="applications.html">Applications</a></li>
+    <li><a href="implications.html">Implications</a></li>
+    <li><a href="conclusions.html" class="active">Conclusions</a></li>
+  </ul>
+</nav>
+
+<header class="page-hero">
+  <div class="eyebrow">05 — Conclusions & Future</div>
+  <h1>What We Have Learned — and What Comes Next</h1>
+  <p>Drawing together two centuries of history, the science, the economics, and the controversies, we offer a synthesised view of canned food's past and its trajectory.</p>
+</header>
+
+<section class="section">
+  <div class="section-label">Key Findings</div>
+  <div class="content-body">
+    <p>
+      This project set out to examine canned food across five dimensions: its history and technological evolution, its health and environmental and economic impacts, its diverse applications, and the controversies it has generated. What we have found is a technology of remarkable complexity — one that resists simple positive or negative characterisation and demands nuanced, evidence-based evaluation.
+    </p>
+
+    <div class="finding-grid">
+      <div class="finding-card">
+        <div class="finding-num">Finding 01</div>
+        <h4>Canning is a foundational food technology</h4>
+        <p>The ability to preserve food at ambient temperature for years without refrigeration is not a convenience feature — it is a civilisational capability. Without it, modern global food systems, military logistics, humanitarian response, and space exploration as we know them would not be possible.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">Finding 02</div>
+        <h4>Nutritional value is broadly retained</h4>
+        <p>The evidence shows that properly canned food retains the substantial majority of its nutritional value, and in some cases (notably lycopene in tomatoes) is nutritionally superior to fresh equivalents. Concerns about nutritional degradation are largely overstated for most product categories.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">Finding 03</div>
+        <h4>Chemical safety remains an unresolved issue</h4>
+        <p>The BPA controversy, and the inadequate safety evaluation of BPA-replacement compounds, represents a genuine unresolved risk. The principle of precaution should guide regulatory policy, and the burden of proof for can lining safety should rest with the industry, not the public.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">Finding 04</div>
+        <h4>Environmental credentials are real but conditional</h4>
+        <p>Steel's high recyclability and canned food's role in reducing food waste provide genuine environmental benefits — but these benefits are conditional on functioning recycling infrastructure and are offset by significant energy and carbon costs of primary metal production.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">Finding 05</div>
+        <h4>Food justice dimensions are underappreciated</h4>
+        <p>The social stigma attached to canned food consumption reflects and reinforces class-based food hierarchies that are both unjust and nutritionally counterproductive. Public health discourse needs to engage with canned food's genuine role as an enabler of nutritional access.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">Finding 06</div>
+        <h4>The industry faces significant sustainability pressures</h4>
+        <p>Overfishing in the canned seafood sector, questions about replacement can lining chemistries, and growing pressure to address supply chain emissions represent material risks to the industry's long-term social licence and operational viability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="section-label">The Future of Canned Food</div>
+  <div class="content-body">
+    <h3>Six Directions That Will Shape the Industry</h3>
+
+    <div class="future-item">
+      <div class="future-icon">🧪</div>
+      <div class="future-text">
+        <h4>Advanced Lining Chemistry</h4>
+        <p>The next decade will see intensified research and regulatory pressure around can interior linings. The industry is developing fully bio-based and inert coating materials that eliminate the endocrine disruption concerns associated with bisphenol compounds. Oleoresin and acrylic-based systems are already in commercial use, and the science of food-safe polymer coatings is advancing rapidly. Expect mandatory pre-market safety evaluation of new lining compounds in the European Union as early as 2026–2027.</p>
+      </div>
+    </div>
+
+    <div class="future-item">
+      <div class="future-icon">📡</div>
+      <div class="future-text">
+        <h4>Smart Packaging and Digital Integration</h4>
+        <p>Embedded sensors capable of detecting internal gas composition, pH changes, and temperature excursions are transitioning from research prototypes to commercial viability. Smart cans that communicate with smartphones to provide real-time freshness data could reduce food safety incidents and household food waste simultaneously. QR code systems linking consumers to complete supply chain data — catch location, processing facility, carbon footprint — are already being piloted by premium seafood brands.</p>
+      </div>
+    </div>
+
+    <div class="future-item">
+      <div class="future-icon">🌍</div>
+      <div class="future-text">
+        <h4>Growth in the Global South</h4>
+        <p>The centre of gravity of global canned food consumption is shifting. With urbanisation accelerating across Africa, South Asia, and Southeast Asia, and refrigeration infrastructure remaining limited in large parts of these regions, canned food is uniquely positioned for growth. International food companies are investing in regional canning facilities that process locally grown produce for local markets — a model that builds supply chain resilience, creates local employment, and reduces the carbon footprint of food transportation.</p>
+      </div>
+    </div>
+
+    <div class="future-item">
+      <div class="future-icon">🐟</div>
+      <div class="future-text">
+        <h4>Sustainability Transformation in Seafood</h4>
+        <p>The canned seafood industry faces a reckoning over fishing practices. The combination of consumer pressure, NGO scrutiny, and tightening regulatory frameworks in key markets is driving real change: several major tuna brands have committed to fully MSC-certified or equivalent sustainable sourcing by 2025–2026. The rise of canned novel proteins — farmed bivalves, seaweed, and insect-derived products — may also begin to offer consumers lower-impact alternatives to conventional canned fish within the decade.</p>
+      </div>
+    </div>
+
+    <div class="future-item">
+      <div class="future-icon">♻️</div>
+      <div class="future-text">
+        <h4>Circular Economy and Recycling Infrastructure</h4>
+        <p>Meeting the potential of steel and aluminium can recyclability requires closing the gap between recyclability as a theoretical property and recycling as a realised practice. Industry coalitions and NGOs are co-investing in collection infrastructure in emerging markets, and deposit-return schemes for cans — modelled on successful Scandinavian systems — are expanding globally. By 2030, a number of major markets aim for steel can recycling rates exceeding 80%.</p>
+      </div>
+    </div>
+
+    <div class="future-item">
+      <div class="future-icon">🚀</div>
+      <div class="future-text">
+        <h4>Space and Extreme Environment Provisioning</h4>
+        <p>As NASA's Artemis programme moves toward sustained lunar presence and Mars mission planning advances, food technology for extreme long-duration missions is an active frontier. Retort-packaged and canned foods remain the baseline for thermal-stabilised space rations, and the food science developed for space applications frequently filters back into terrestrial products. The technical requirements of feeding crews for three years on a Mars mission — with no resupply, in microgravity, in conditions of psychological stress — are driving innovations in nutrient retention, palatability, and packaging materials with applications far beyond space exploration.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>"The can may be one of the oldest modern food technologies, but the problems it is uniquely positioned to solve — preservation, distribution, food security, emergency resilience — are as urgent today as they were in 1809."</p>
+      <cite>— Concluding observation, The Canned Food Project</cite>
+    </div>
+
+    <h3>Final Reflection</h3>
+    <p>
+      Our research has led us to a conclusion that may seem paradoxical: the humble tin can is simultaneously one of humanity's most significant food technology achievements and one of its most underexamined. It is taken for granted precisely because it works so reliably and so ubiquitously. The controversies it generates — around chemical safety, environmental sustainability, food justice, and fishing practices — are real and demand serious policy attention. But they do not diminish, and in some ways underscore, the central finding of this project: that canned food has been, and will continue to be, essential to how humanity feeds itself.
+    </p>
+    <p>
+      The next chapter of canned food will be written by the intersection of food science innovation, environmental regulation, changing consumer values, and the imperatives of feeding a global population of ten billion people on a warming planet. The tin can that Nicolas Appert invented to feed Napoleon's armies is unlikely to look dramatically different in 2050. But what is inside it, how it is made, and who has access to it will continue to be questions of profound significance.
+    </p>
+
+    <div class="closing-statement">
+      <p>Two centuries on, the can remains one of the most consequential objects in the human food system — and one of the least celebrated.</p>
+      <cite>The Canned Food Project — Group Conclusion</cite>
+    </div>
+
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="section">
+  <div class="section-label">Selected References</div>
+  <div class="references">
+    <div class="ref-item">Appert, N. (1810). <em>L'Art de conserver les substances animales et végétales.</em> Paris: Patris et Cie.</div>
+    <div class="ref-item">Shephard, S. (2000). <em>Pickled, Potted and Canned: How the Art and Science of Food Preserving Changed the World.</em> New York: Simon & Schuster.</div>
+    <div class="ref-item">Rickman, J.C., Barrett, D.M., & Bruhn, C.M. (2007). Nutritional comparison of fresh, frozen, and canned fruits and vegetables. <em>Journal of the Science of Food and Agriculture, 87</em>(6), 930–944.</div>
+    <div class="ref-item">Nestle, M. (2002). <em>Food Politics: How the Food Industry Influences Nutrition and Health.</em> Berkeley: University of California Press.</div>
+    <div class="ref-item">Vandenberg, L.N. et al. (2012). Hormones and endocrine-disrupting chemicals: low-dose effects and nonmonotonic dose responses. <em>Endocrine Reviews, 33</em>(3), 378–455.</div>
+    <div class="ref-item">Monteiro, C.A. et al. (2019). Ultra-processed foods: what they are and how to identify them. <em>Public Health Nutrition, 22</em>(5), 936–941.</div>
+    <div class="ref-item">Food and Agriculture Organization of the United Nations (2019). <em>The State of World Fisheries and Aquaculture 2019.</em> Rome: FAO.</div>
+    <div class="ref-item">World Steel Association (2022). <em>Steel Recycling: The Facts.</em> Brussels: World Steel Association.</div>
+    <div class="ref-item">USDA Economic Research Service (2020). <em>Canned Fruits and Vegetables in Low-Income Households: Consumption Patterns and Dietary Quality.</em> Washington: USDA.</div>
+    <div class="ref-item">The Economist (2020, May 9). "Canned food's pandemic moment." <em>The Economist.</em></div>
+    <div class="ref-item">World Food Programme (2019). <em>Emergency Food Assistance: Nutrition, Logistics and Delivery.</em> Rome: WFP.</div>
+    <div class="ref-item">Grand View Research (2023). <em>Canned Food Market Size, Share & Trends Analysis Report, 2023–2030.</em> San Francisco: Grand View Research.</div>
+  </div>
+</section>
+
+<div class="page-nav">
+  <a class="prev" href="implications.html">Implications & Controversies</a>
+  <a class="next" href="index.html">Back to Home</a>
+</div>
+
+<footer>The Canned Food Project — Academic Group Research</footer>
+</body>
+</html>

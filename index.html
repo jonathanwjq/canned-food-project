@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Canned Food Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1a18;
+      --paper: #f5f2eb;
+      --cream: #ede9df;
+      --rust: #b5401c;
+      --steel: #4a5568;
+      --light-steel: #9aa5b4;
+      --rule: #c8c0b0;
+      --col-width: 720px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 300;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--ink);
+      border-bottom: 2px solid var(--rust);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 56px;
+    }
+
+    .nav-brand {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--paper);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--light-steel);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--rust); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 64px 80px;
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 119px,
+          rgba(255,255,255,0.025) 119px,
+          rgba(255,255,255,0.025) 120px
+        );
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--rust);
+      vertical-align: middle;
+      margin-right: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(52px, 8vw, 110px);
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--paper);
+      max-width: 900px;
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--rust);
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--light-steel);
+      max-width: 520px;
+      line-height: 1.7;
+      position: relative;
+      margin-bottom: 56px;
+    }
+
+    .hero-nav-cards {
+      display: flex;
+      gap: 2px;
+      position: relative;
+    }
+
+    .hero-card {
+      flex: 1;
+      padding: 20px 24px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      text-decoration: none;
+      transition: background 0.25s, border-color 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-card:hover {
+      background: rgba(181, 64, 28, 0.15);
+      border-color: var(--rust);
+    }
+
+    .hero-card-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--rust);
+      letter-spacing: 0.1em;
+    }
+
+    .hero-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: var(--paper);
+      font-weight: 400;
+    }
+
+    .hero-card-desc {
+      font-size: 12px;
+      color: var(--light-steel);
+      font-family: 'DM Mono', monospace;
+      line-height: 1.4;
+    }
+
+    /* ── SHARED SECTION STYLES ── */
+    .section {
+      padding: 100px 64px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section:nth-child(even) {
+      background: var(--cream);
+    }
+
+    .section-header {
+      max-width: var(--col-width);
+      margin: 0 auto 64px;
+    }
+
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-num::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--rust);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .section-intro {
+      font-size: 17px;
+      color: var(--steel);
+      font-style: italic;
+      border-left: 3px solid var(--rust);
+      padding-left: 20px;
+      margin-top: 24px;
+    }
+
+    .content-body {
+      max-width: var(--col-width);
+      margin: 0 auto;
+    }
+
+    .content-body p {
+      margin-bottom: 24px;
+      color: #2d2d2b;
+    }
+
+    .content-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 48px 0 16px;
+      color: var(--ink);
+    }
+
+    .content-body h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin: 36px 0 12px;
+    }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote {
+      margin: 48px 0;
+      padding: 32px 40px;
+      background: var(--ink);
+      color: var(--paper);
+      border-left: 4px solid var(--rust);
+    }
+
+    .pull-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--paper) !important;
+      margin: 0 0 12px !important;
+    }
+
+    .pull-quote cite {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--rust);
+      font-style: normal;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      margin: 48px 0;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 80px;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: var(--rule);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 0 32px;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .timeline-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--rust);
+      font-weight: 400;
+      padding-top: 4px;
+      text-align: right;
+      padding-right: 16px;
+    }
+
+    .timeline-content {
+      padding-left: 24px;
+      border-left: 3px solid var(--cream);
+      padding-bottom: 8px;
+    }
+
+    .timeline-content h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 8px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .timeline-content p {
+      font-size: 15px;
+      color: var(--steel);
+      margin: 0 !important;
+    }
+
+    /* ── STAT CARDS ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin: 48px 0;
+    }
+
+    .stat-card {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 36px 28px;
+    }
+
+    .stat-card:nth-child(2) { background: var(--rust); }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      line-height: 1.4;
+    }
+
+    /* ── IMPACT GRID ── */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin: 48px 0;
+    }
+
+    .impact-card {
+      padding: 36px 32px;
+      background: white;
+      border-top: 3px solid var(--rule);
+      transition: border-color 0.2s;
+    }
+
+    .impact-card:hover { border-top-color: var(--rust); }
+
+    .impact-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 12px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .impact-card p {
+      font-size: 15px;
+      color: var(--steel);
+      margin: 0 !important;
+      line-height: 1.65;
+    }
+
+    .impact-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    /* ── APPLICATIONS ── */
+    .app-list {
+      margin: 48px 0;
+    }
+
+    .app-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      border-top: 1px solid var(--rule);
+      padding: 28px 0;
+      gap: 40px;
+    }
+
+    .app-item:last-child { border-bottom: 1px solid var(--rule); }
+
+    .app-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rust);
+      padding-top: 4px;
+    }
+
+    .app-text h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 10px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .app-text p {
+      font-size: 15px;
+      color: var(--steel);
+      margin: 0 !important;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: var(--light-steel);
+      padding: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      border-top: 2px solid var(--rust);
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--paper);
+      margin-bottom: 12px;
+    }
+
+    .footer-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 20px;
+    }
+
+    .footer-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--light-steel);
+    }
+
+    .footer-nav h5 {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 20px;
+    }
+
+    .footer-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-nav a {
+      font-family: 'Source Serif 4', serif;
+      font-size: 15px;
+      color: var(--light-steel);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover { color: var(--paper); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+    .hero-title   { animation: fadeUp 0.6s 0.12s ease both; }
+    .hero-subtitle{ animation: fadeUp 0.6s 0.22s ease both; }
+    .hero-nav-cards { animation: fadeUp 0.6s 0.34s ease both; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 80px 24px 60px; }
+      .hero-nav-cards { flex-direction: column; }
+      .section { padding: 64px 24px; }
+      .stat-grid { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .app-item { grid-template-columns: 1fr; gap: 8px; }
+      footer { grid-template-columns: 1fr; padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">The Canned Food Project</a>
+  <ul class="nav-links">
+    <li><a href="history.html">History</a></li>
+    <li><a href="impacts.html">Impacts</a></li>
+    <li><a href="applications.html">Applications</a></li>
+    <li><a href="implications.html">Implications</a></li>
+    <li><a href="conclusions.html">Conclusions</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">A Group Research Project</div>
+  <h1 class="hero-title">The Humble <em>Can</em> That Changed the World</h1>
+  <p class="hero-subtitle">An academic exploration of canned food — from its revolutionary origins in Napoleonic France to its profound influence on global health, economies, and the future of food.</p>
+  <div class="hero-nav-cards">
+    <a class="hero-card" href="history.html">
+      <span class="hero-card-num">01</span>
+      <span class="hero-card-title">History & Evolution</span>
+      <span class="hero-card-desc">From 1809 to the modern era</span>
+    </a>
+    <a class="hero-card" href="impacts.html">
+      <span class="hero-card-num">02</span>
+      <span class="hero-card-title">Impacts</span>
+      <span class="hero-card-desc">Health, environment & economy</span>
+    </a>
+    <a class="hero-card" href="applications.html">
+      <span class="hero-card-num">03</span>
+      <span class="hero-card-title">Applications & Uses</span>
+      <span class="hero-card-desc">From kitchens to outer space</span>
+    </a>
+    <a class="hero-card" href="implications.html">
+      <span class="hero-card-num">04</span>
+      <span class="hero-card-title">Implications</span>
+      <span class="hero-card-desc">Controversies & debates</span>
+    </a>
+    <a class="hero-card" href="conclusions.html">
+      <span class="hero-card-num">05</span>
+      <span class="hero-card-title">Conclusions</span>
+      <span class="hero-card-desc">Findings & the road ahead</span>
+    </a>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <div class="section-header">
+    <div class="section-num">Overview</div>
+    <h2 class="section-title">Why Canned Food Matters</h2>
+    <p class="section-intro">Few inventions have so quietly reshaped human civilisation. Canned food is one of them.</p>
+  </div>
+  <div class="content-body">
+    <p>
+      In 1809, a French confectioner named Nicolas Appert discovered that food sealed in airtight glass jars and heated in boiling water could be preserved for months without spoiling. He could not explain why it worked — Louis Pasteur's germ theory was still decades away — but the results were undeniable. Within a year, the technology had been adapted to use tin canisters, and a global industry was born.
+    </p>
+    <p>
+      Today, over <strong>100 billion cans</strong> are produced every year worldwide. Canned food feeds armies, sustains astronauts, enables humanitarian relief, and fills the cupboards of nearly every household on earth. It is so commonplace that it has become invisible — yet the story behind it touches on science, warfare, capitalism, public health, environmental sustainability, and food justice.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">100B+</div>
+        <div class="stat-label">Cans produced globally per year</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">215+</div>
+        <div class="stat-label">Years of canning history</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">95%</div>
+        <div class="stat-label">Of nutrients retained in properly canned food</div>
+      </div>
+    </div>
+
+    <p>
+      This project examines canned food across five lenses: its <a href="history.html">history and technological evolution</a>, its <a href="impacts.html">health, economic, and environmental impacts</a>, its <a href="applications.html">diverse applications</a> across sectors, the <a href="implications.html">controversies and debates</a> it has generated, and our <a href="conclusions.html">conclusions</a> about its role in the future of food.
+    </p>
+
+    <div class="pull-quote">
+      <p>"The art of preserving all kinds of animal and vegetable substances for several years."</p>
+      <cite>— Nicolas Appert, title of his 1810 treatise on food preservation</cite>
+    </div>
+
+    <p>
+      Our research draws on peer-reviewed studies in food science and public health, historical scholarship, environmental life-cycle analyses, and contemporary policy literature. We aim to present a balanced, evidence-based view of an industry that is frequently overlooked in academic discourse despite its enormous social and economic significance.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">The Canned Food Project</div>
+    <div class="footer-meta">Academic Research · Group Project</div>
+    <p class="footer-desc">A comprehensive study of the history, science, impacts, and future of canned food preservation technology.</p>
+  </div>
+  <nav class="footer-nav">
+    <h5>Sections</h5>
+    <ul>
+      <li><a href="history.html">01 — History & Evolution</a></li>
+      <li><a href="impacts.html">02 — Impacts</a></li>
+      <li><a href="applications.html">03 — Applications & Uses</a></li>
+      <li><a href="implications.html">04 — Implications & Controversies</a></li>
+      <li><a href="conclusions.html">05 — Conclusions & Future</a></li>
+    </ul>
+  </nav>
+</footer>
+
+</body>
+</html>

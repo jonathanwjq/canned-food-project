@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impacts — The Canned Food Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #1a1a18; --paper: #f5f2eb; --cream: #ede9df; --rust: #b5401c; --steel: #4a5568; --light-steel: #9aa5b4; --rule: #c8c0b0; --col-width: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; font-size: 18px; line-height: 1.75; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--ink); border-bottom: 2px solid var(--rust); display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 56px; }
+    .nav-brand { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper); text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--light-steel); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--rust); }
+
+    .page-hero { padding: 140px 64px 80px; background: var(--ink); border-bottom: 2px solid var(--rust); }
+    .page-hero .eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); margin-bottom: 24px; }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 6vw, 76px); font-weight: 900; line-height: 1.05; color: var(--paper); max-width: 700px; margin-bottom: 28px; }
+    .page-hero p { font-size: 17px; color: var(--light-steel); max-width: 560px; font-style: italic; }
+
+    .section { padding: 80px 64px; border-bottom: 1px solid var(--rule); }
+    .section.alt { background: var(--cream); }
+    .content-body { max-width: var(--col-width); margin: 0 auto; }
+    .content-body p { margin-bottom: 24px; color: #2d2d2b; }
+    .content-body h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; margin: 52px 0 16px; color: var(--ink); }
+
+    .section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); max-width: var(--col-width); margin: 0 auto 36px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+
+    .pull-quote { margin: 48px 0; padding: 32px 40px; background: var(--ink); color: var(--paper); border-left: 4px solid var(--rust); }
+    .pull-quote p { font-family: 'Playfair Display', serif; font-size: 22px; font-style: italic; line-height: 1.5; color: var(--paper) !important; margin: 0 0 12px !important; }
+    .pull-quote cite { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--rust); font-style: normal; }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 48px 0; }
+    .stat-card { background: var(--ink); color: var(--paper); padding: 36px 28px; }
+    .stat-card:nth-child(2) { background: var(--rust); }
+    .stat-card.alt2 { background: #2a5c40; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 900; line-height: 1; margin-bottom: 12px; }
+    .stat-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; line-height: 1.5; }
+
+    .impact-card { padding: 36px 32px; background: white; border-top: 3px solid var(--rule); margin-bottom: 2px; transition: border-color 0.2s; }
+    .impact-card:hover { border-top-color: var(--rust); }
+    .impact-card h4 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); margin: 0 0 12px; }
+    .impact-card p { font-size: 15px; color: var(--steel); margin: 0; line-height: 1.65; }
+    .impact-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 32px 0; }
+
+    .note-box { background: #fefbf6; border: 1px solid var(--rule); border-left: 4px solid #2a5c40; padding: 24px 28px; margin: 32px 0; }
+    .note-box h4 { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #2a5c40; margin-bottom: 10px; }
+    .note-box p { font-size: 15px; color: var(--steel); margin: 0; }
+
+    .warn-box { background: #fff8f6; border: 1px solid var(--rule); border-left: 4px solid var(--rust); padding: 24px 28px; margin: 32px 0; }
+    .warn-box h4 { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rust); margin-bottom: 10px; }
+    .warn-box p { font-size: 15px; color: var(--steel); margin: 0; }
+
+    .page-nav { display: flex; justify-content: space-between; padding: 40px 64px; background: var(--ink); }
+    .page-nav a { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--light-steel); text-decoration: none; transition: color 0.2s; }
+    .page-nav a:hover { color: var(--rust); }
+    .page-nav .next::after { content: ' →'; }
+    .page-nav .prev::before { content: '← '; }
+
+    footer { background: var(--ink); color: var(--light-steel); padding: 40px 64px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+    @media (max-width: 768px) { nav { padding: 0 24px; } .nav-links { display: none; } .page-hero, .section { padding-left: 24px; padding-right: 24px; } .stat-grid, .two-col { grid-template-columns: 1fr; } .page-nav { padding: 32px 24px; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">The Canned Food Project</a>
+  <ul class="nav-links">
+    <li><a href="history.html">History</a></li>
+    <li><a href="impacts.html" class="active">Impacts</a></li>
+    <li><a href="applications.html">Applications</a></li>
+    <li><a href="implications.html">Implications</a></li>
+    <li><a href="conclusions.html">Conclusions</a></li>
+  </ul>
+</nav>
+
+<header class="page-hero">
+  <div class="eyebrow">02 — Impacts</div>
+  <h1>Health, Environment & Economy</h1>
+  <p>Canned food's reach extends far beyond the kitchen cupboard — reshaping public health, straining ecosystems, and sustaining billion-dollar industries.</p>
+</header>
+
+<!-- HEALTH -->
+<section class="section">
+  <div class="section-label">Health Impacts</div>
+  <div class="content-body">
+
+    <h3>Nutritional Science of Canned Food</h3>
+    <p>
+      One of the most persistent misconceptions about canned food is that the canning process destroys nutritional value. The evidence, however, is considerably more nuanced. While heat processing does degrade certain heat-sensitive vitamins — most notably vitamin C and some B vitamins — the losses are often comparable to or less than those incurred through conventional cooking of fresh produce.
+    </p>
+    <p>
+      A landmark study published in the <em>Journal of the Science of Food and Agriculture</em> (2007) compared the nutritional content of fresh, frozen, and canned vegetables across multiple produce types. The study found that canned tomatoes, for example, contain significantly higher levels of lycopene — a powerful antioxidant associated with reduced cancer risk — than their fresh counterparts, because the heat processing breaks down cell walls and increases bioavailability.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">95%</div>
+        <div class="stat-label">Of minerals retained in properly canned vegetables</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">40%</div>
+        <div class="stat-label">More lycopene in canned vs. fresh tomatoes</div>
+      </div>
+      <div class="stat-card alt2">
+        <div class="stat-num">2–5 yrs</div>
+        <div class="stat-label">Typical shelf life of commercially canned food</div>
+      </div>
+    </div>
+
+    <h3>Food Security and Affordability</h3>
+    <p>
+      Perhaps the most significant health impact of canned food is its role in food security. For low-income households, canned goods provide reliable access to fruit, vegetables, legumes, and protein at prices far below their fresh equivalents. A can of chickpeas, for instance, provides a complete portion of plant protein at a fraction of the cost of an equivalent fresh serving.
+    </p>
+    <p>
+      Research by the USDA Economic Research Service has consistently demonstrated that households facing economic constraints achieve superior dietary diversity when canned goods are available. In regions affected by conflict, natural disaster, or infrastructure failure, canned food is often the primary means by which populations maintain adequate caloric and micronutrient intake.
+    </p>
+
+    <div class="pull-quote">
+      <p>"Canned food has done more to eliminate seasonal malnutrition than almost any other food technology in history."</p>
+      <cite>— Dr. Marion Nestle, Food Politics (2002)</cite>
+    </div>
+
+    <h3>Sodium and Public Health Concerns</h3>
+    <p>
+      The nutritional case for canned food is not without caveats. Many commercially canned products — particularly soups, vegetables, and legumes — contain significant quantities of added sodium, used both as a preservative and a flavour enhancer. Elevated sodium intake is directly associated with hypertension, cardiovascular disease, and stroke, conditions that represent a major global public health burden.
+    </p>
+    <p>
+      Industry responses to sodium concerns have included the proliferation of "no salt added" and "reduced sodium" product lines, which have grown substantially in market share since the early 2000s. Rinsing canned vegetables before consumption has also been shown to remove up to 40% of added sodium — a simple intervention that significantly improves the nutritional profile of these products.
+    </p>
+
+    <div class="two-col">
+      <div class="note-box">
+        <h4>Positive Finding</h4>
+        <p>Canned legumes and fish provide affordable, shelf-stable protein and omega-3 fatty acids to populations with limited fresh food access — a measurable public health benefit.</p>
+      </div>
+      <div class="warn-box">
+        <h4>Health Concern</h4>
+        <p>Average sodium content in canned soups exceeds recommended daily limits in a single serving. Reformulation efforts are ongoing but incomplete across the industry.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ENVIRONMENT -->
+<section class="section alt">
+  <div class="section-label">Environmental Impacts</div>
+  <div class="content-body">
+
+    <h3>Life Cycle Assessment</h3>
+    <p>
+      Environmental evaluation of canned food requires a life-cycle perspective that accounts for production, processing, packaging, distribution, and end-of-life disposal. Steel and aluminium cans have distinct environmental profiles that differ in important ways from glass, plastic, and cardboard alternatives.
+    </p>
+    <p>
+      Steel cans are the most recycled packaging material in the world, with global recycling rates exceeding 70% in many developed economies. Steel retains its properties indefinitely through repeated recycling cycles, and each tonne of recycled steel saves approximately 1.4 tonnes of iron ore, 0.7 tonnes of coal, and 1.28 tonnes of CO₂ compared to virgin production. Aluminium cans achieve even higher recycling rates in many markets, with the US aluminium can recycling rate hovering around 45–50%.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">70%+</div>
+        <div class="stat-label">Global steel can recycling rate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">74%</div>
+        <div class="stat-label">Less energy to recycle aluminium vs. virgin production</div>
+      </div>
+      <div class="stat-card alt2">
+        <div class="stat-num">1.28T</div>
+        <div class="stat-label">CO₂ saved per tonne of recycled steel</div>
+      </div>
+    </div>
+
+    <h3>Food Waste Reduction</h3>
+    <p>
+      One of the most compelling environmental arguments in favour of canned food is its role in reducing food waste. Globally, approximately one-third of all food produced for human consumption is lost or wasted — a figure with enormous environmental, economic, and ethical implications. Fresh produce is particularly vulnerable, with losses at farm, retail, and household level routinely exceeding 40–50% for fragile items like salad leaves and berries.
+    </p>
+    <p>
+      Canned food, by contrast, has a shelf life of two to five years under normal storage conditions, dramatically reducing household food waste. Studies by the Food and Agriculture Organization of the United Nations (FAO) have estimated that widespread adoption of preserved food formats — including canning — could reduce global food system greenhouse gas emissions by 8–10% through waste reduction alone.
+    </p>
+
+    <div class="impact-card">
+      <span class="impact-icon">🌱</span>
+      <h4>Carbon Footprint Comparison</h4>
+      <p>Per kilogram of delivered nutrition, canned vegetables often have a lower carbon footprint than air-freighted fresh alternatives. The energy invested in canning is offset by near-zero transport losses and long shelf life that reduces repeat purchasing logistics.</p>
+    </div>
+
+    <h3>Manufacturing Challenges</h3>
+    <p>
+      The canning process itself carries environmental costs. Commercial sterilisation requires significant energy input — typically through steam retort processes — and large-scale canning facilities generate substantial volumes of wastewater and processing by-products. The mining of iron ore and bauxite for steel and aluminium production carries well-documented environmental externalities, including habitat destruction and water pollution.
+    </p>
+    <p>
+      Industry leaders have made significant investments in energy efficiency: modern retort systems recover and recycle thermal energy, and solar-powered canning facilities are emerging in sun-rich regions. Nevertheless, the full environmental picture of canned food remains complex, and comparative assessments depend heavily on local energy grids, recycling infrastructure, and the specific products being evaluated.
+    </p>
+
+  </div>
+</section>
+
+<!-- ECONOMY -->
+<section class="section">
+  <div class="section-label">Economic Impacts</div>
+  <div class="content-body">
+
+    <h3>A Global Industry</h3>
+    <p>
+      The global canned food market was valued at approximately USD 115 billion in 2023 and is projected to reach USD 140 billion by 2030, driven by population growth, urbanisation, rising demand for convenient food formats, and growing markets in Asia and Africa. The industry employs millions of workers across agriculture, processing, packaging, logistics, and retail.
+    </p>
+    <p>
+      The economic geography of canning is strongly shaped by agricultural comparative advantage. Major canning hubs have emerged wherever large-scale commodity agriculture intersects with reliable logistics infrastructure: the Central Valley of California for tomatoes and stone fruit, the Po Valley in northern Italy for tomatoes and pulses, the Yucatan Peninsula for tropical fruit, and coastal fishing nations for canned seafood.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">$115B</div>
+        <div class="stat-label">Global canned food market value (2023)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">$140B</div>
+        <div class="stat-label">Projected market value by 2030</div>
+      </div>
+      <div class="stat-card alt2">
+        <div class="stat-num">4.8%</div>
+        <div class="stat-label">Annual compound growth rate (CAGR)</div>
+      </div>
+    </div>
+
+    <h3>Impact on Agricultural Communities</h3>
+    <p>
+      For farmers, the canning industry provides a critical off-take mechanism for surplus production that would otherwise be wasted. Canning contracts offer price stability in volatile commodity markets, allowing agricultural communities to plan investments and manage risk. In many developing countries, the establishment of local canning facilities has catalysed broader agro-industrial development, creating supply chain employment and technical skills transfer.
+    </p>
+    <p>
+      However, the economic relationship between farmers and processors is not always equitable. Consolidation in the canning industry has concentrated buyer power among a small number of major processors, limiting farmers' negotiating leverage. Contract farming arrangements that favour processors over growers have been a source of ongoing tension in producing regions from California to Kenya.
+    </p>
+
+    <h3>The COVID-19 Effect</h3>
+    <p>
+      The COVID-19 pandemic of 2020–2021 provided a dramatic demonstration of canned food's economic and social resilience. As fresh food supply chains were disrupted and consumers stockpiled shelf-stable goods, global canned food sales surged by an estimated 15–30% depending on category. The pandemic accelerated a structural shift in consumer attitudes toward canned food, with many new adopters continuing to purchase at elevated levels even after supply chain disruptions resolved.
+    </p>
+
+    <div class="pull-quote">
+      <p>"The pandemic reminded consumers of something they had forgotten: that canned food is not a concession, but a strategy."</p>
+      <cite>— The Economist, May 2020</cite>
+    </div>
+
+  </div>
+</section>
+
+<div class="page-nav">
+  <a class="prev" href="history.html">History & Evolution</a>
+  <a class="next" href="applications.html">Applications & Uses</a>
+</div>
+
+<footer>The Canned Food Project — Academic Group Research</footer>
+</body>
+</html>
